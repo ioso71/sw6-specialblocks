@@ -251,6 +251,7 @@ Bei Fragen oder Problemen:
 4. Assets neu kompilieren
 
 ## Lizenz
+
 Dieses Projekt ist unter der MIT-Lizenz lizenziert - siehe [LICENSE](LICENSE) Datei für Details.  
 **Frei zu verwenden, zu modifizieren und zu verteilen** – unter Beibehaltung des Copyright-Hinweises.
 
