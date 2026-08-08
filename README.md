@@ -1,6 +1,6 @@
 # Special Blocks für Shopware 6.7+
 
-**Aktuelle Version: 1.4.0**
+**Aktuelle Version: 1.4.1**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Shopware Version](https://img.shields.io/badge/Shopware-6.7%2B-blue.svg)](https://www.shopware.com/)
@@ -274,7 +274,7 @@ Wenn Ihnen dieses Plugin hilft, erwägen Sie:
 
 **Mit Herz für die Shopware-Community erstellt**
 
-**Version:** 1.4.0
+**Version:** 1.4.1
 **Autor:** Wendelken Dienstleistungen
 **Website:** https://wendelken.net
 

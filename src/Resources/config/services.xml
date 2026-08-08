@@ -24,24 +24,9 @@
             <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
         </service>
 
-        <!-- Twig String Compiler -->
+        <!-- Twig String Compiler (nutzt eigene sandboxed Twig-Environment, siehe Klasse) -->
         <service id="SpecialBlocks\Service\TwigStringCompiler">
-            <argument type="service" id="twig"/>
             <argument type="service" id="logger"/>
-        </service>
-
-        <!-- Theme Compiler Subscriber -->
-        <service id="SpecialBlocks\Subscriber\ThemeCompilerSubscriber">
-            <argument type="service" id="SpecialBlocks\Service\ConfigService"/>
-            <tag name="kernel.event_subscriber"/>
-        </service>
-
-        <!-- Storefront Controller -->
-        <service id="SpecialBlocks\Storefront\Controller\SpecialBlocksController" public="true">
-            <argument type="service" id="SpecialBlocks\Service\ConfigService"/>
-            <call method="setContainer">
-                <argument type="service" id="service_container"/>
-            </call>
         </service>
 
         <!-- Twig Extension -->

@@ -2,6 +2,20 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
+## [1.4.1] - 2026-08-08
+
+### Sicherheit
+- **HTML/Twig-Element**: `TwigStringCompiler` rendert den vom Admin eingegebenen Twig-Code jetzt in einer eigenen, dauerhaft sandboxed Twig-Environment mit fester Tag-/Filter-/Funktions-Allowlist statt in der vollen App-Twig-Environment. Verhindert Missbrauch von Konstrukten wie `{% include %}` beliebiger Dateien oder `{{ dump() }}`. Zugriff auf Kontextvariablen (`page`, `context`) bleibt wie beworben erhalten. Verifiziert per isoliertem Test gegen echten Twig 3.28.
+- `special_blocks_render_string()` reicht nur noch `page`/`context` an das Snippet durch statt des kompletten äußeren Twig-Kontexts.
+- Farbwerte aus der System-Konfiguration werden jetzt gegen ein Hex-Format validiert, bevor sie in generiertes CSS interpoliert werden (Schutz vor CSS/HTML-Injection bei API-seitiger Config-Manipulation).
+
+### Behoben
+- Zeitformat-Einstellung (12h/24h) im Öffnungszeiten-Element wirkte sich bisher nicht auf die Storefront-Anzeige aus – jetzt implementiert.
+- Uninstall entfernt jetzt den beim Install angelegten "Video"-Medienordner (sofern der Nutzer die Daten nicht explizit behalten möchte).
+
+### Entfernt
+- Toten/nie verlinkten Controller-Endpunkt `/special-blocks/css` sowie den `ThemeCompilerSubscriber` entfernt – beide lieferten redundant dieselben Statusfarben wie die tatsächlich genutzte `special_blocks_css()`-Twig-Funktion, ohne selbst irgendwo eingebunden zu sein.
+
 ## [1.4.0] - 2026-08-08
 
 ### Korrigiert

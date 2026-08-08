@@ -74,7 +74,12 @@ class SpecialBlocksExtension extends AbstractExtension
 
     public function renderString(array $context, string $template, array $templateContext = []): string
     {
-        $payload = array_merge($context, $templateContext);
+        // Nur die beworbenen Variablen (page, context) durchreichen statt des kompletten
+        // äußeren Twig-Kontexts – reduziert die Angriffsfläche für das eingegebene Twig-Snippet.
+        $payload = array_merge([
+            'page' => $context['page'] ?? null,
+            'context' => $context['context'] ?? null,
+        ], $templateContext);
 
         return $this->twigStringCompiler->render($template, $payload);
     }

@@ -1,19 +1,32 @@
+{% macro formatTime(time, format) %}
+    {%- if time -%}
+        {%- if format == '12h' -%}
+            {{- ('1970-01-01T' ~ time)|date('g:i A') -}}
+        {%- else -%}
+            {{- time -}}
+        {%- endif -%}
+    {%- endif -%}
+{% endmacro %}
+
+{% import _self as helpers %}
+
 {% block element_special_opening_hours %}
     {# Include dynamic CSS for custom colors #}
     {{ special_blocks_css() }}
 
     <div class="cms-element-special-opening-hours">
-        
+        {% set timeFormat = element.data.timeFormat|default('24h') %}
+
         {% if element.data and element.data.getShowCurrentStatus() %}
             {% set currentDay = 'now'|date('l')|lower %}
             {% set currentTime = 'now'|date('H:i') %}
             {% set isOpen = false %}
             {% set nextCloseTime = '' %}
-            
+
             {# Check if currently open #}
             {% if element.data.weeklySchedule[currentDay] is defined %}
                 {% set todaySchedule = element.data.weeklySchedule[currentDay] %}
-                
+
                 {% if not todaySchedule.closed %}
                     {# Check morning hours #}
                     {% if todaySchedule.morning.open and todaySchedule.morning.close %}
@@ -22,7 +35,7 @@
                             {% set nextCloseTime = todaySchedule.morning.close %}
                         {% endif %}
                     {% endif %}
-                    
+
                     {# Check afternoon hours #}
                     {% if todaySchedule.afternoon.open and todaySchedule.afternoon.close %}
                         {% if currentTime >= todaySchedule.afternoon.open and currentTime <= todaySchedule.afternoon.close %}
@@ -30,7 +43,7 @@
                             {% set nextCloseTime = todaySchedule.afternoon.close %}
                         {% endif %}
                     {% endif %}
-                    
+
                     {# Check for continuous hours (morning open, no morning close, no afternoon open, afternoon close) #}
                     {% if todaySchedule.morning.open and not todaySchedule.morning.close and not todaySchedule.afternoon.open and todaySchedule.afternoon.close %}
                         {% if currentTime >= todaySchedule.morning.open and currentTime <= todaySchedule.afternoon.close %}
@@ -40,12 +53,12 @@
                     {% endif %}
                 {% endif %}
             {% endif %}
-            
+
             <div class="opening-hours-current-status {{ isOpen ? 'status-open' : 'status-closed' }}">
                 <span class="status-indicator"></span>
                 <strong>
                     {% if isOpen %}
-                        Geöffnet bis {{ nextCloseTime }}
+                        Geöffnet bis {{ helpers.formatTime(nextCloseTime, timeFormat) }}
                     {% else %}
                         Geschlossen
                     {% endif %}
@@ -77,21 +90,21 @@
                                             {% set morningClose = dayData.morning.close|default('') %}
                                             {% set afternoonOpen = dayData.afternoon.open|default('') %}
                                             {% set afternoonClose = dayData.afternoon.close|default('') %}
-                                            
+
                                             {# Logik für durchgehende Öffnung #}
                                             {% if morningOpen and not morningClose and not afternoonOpen and afternoonClose %}
                                                 {# Durchgehend: Vormittag Start bis Nachmittag Ende #}
                                                 <div class="hours-list">
-                                                    <span class="hours-slot hours-continuous">{{ morningOpen }} - {{ afternoonClose }}</span>
+                                                    <span class="hours-slot hours-continuous">{{ helpers.formatTime(morningOpen, timeFormat) }} - {{ helpers.formatTime(afternoonClose, timeFormat) }}</span>
                                                 </div>
                                             {% else %}
                                                 {# Standard-Darstellung mit separaten Blöcken #}
                                                 <div class="hours-list">
                                                     {% if morningOpen and morningClose %}
-                                                        <span class="hours-slot">{{ morningOpen }} - {{ morningClose }}</span>
+                                                        <span class="hours-slot">{{ helpers.formatTime(morningOpen, timeFormat) }} - {{ helpers.formatTime(morningClose, timeFormat) }}</span>
                                                     {% endif %}
                                                     {% if afternoonOpen and afternoonClose %}
-                                                        <span class="hours-divider">&amp;</span><span class="hours-slot">{{ afternoonOpen }} - {{ afternoonClose }}</span>
+                                                        <span class="hours-divider">&amp;</span><span class="hours-slot">{{ helpers.formatTime(afternoonOpen, timeFormat) }} - {{ helpers.formatTime(afternoonClose, timeFormat) }}</span>
                                                     {% endif %}
                                                 </div>
                                             {% endif %}
@@ -123,20 +136,20 @@
                                 {% set morningClose = dayData.morning.close|default('') %}
                                 {% set afternoonOpen = dayData.afternoon.open|default('') %}
                                 {% set afternoonClose = dayData.afternoon.close|default('') %}
-                                
+
                                 <span class="day-hours">
                                     {# Logik für durchgehende Öffnung #}
                                     {% if morningOpen and not morningClose and not afternoonOpen and afternoonClose %}
                                         {# Durchgehend: Vormittag Start bis Nachmittag Ende #}
-                                        <span class="hours-continuous">{{ morningOpen }} - {{ afternoonClose }}</span>
+                                        <span class="hours-continuous">{{ helpers.formatTime(morningOpen, timeFormat) }} - {{ helpers.formatTime(afternoonClose, timeFormat) }}</span>
                                     {% else %}
                                         {# Standard-Darstellung #}
                                         {% if morningOpen and morningClose %}
-                                            {{ morningOpen }} - {{ morningClose }}
+                                            {{ helpers.formatTime(morningOpen, timeFormat) }} - {{ helpers.formatTime(morningClose, timeFormat) }}
                                         {% endif %}
                                         {% if afternoonOpen and afternoonClose %}
                                             {% if morningOpen and morningClose %}, {% endif %}
-                                            {{ afternoonOpen }} - {{ afternoonClose }}
+                                            {{ helpers.formatTime(afternoonOpen, timeFormat) }} - {{ helpers.formatTime(afternoonClose, timeFormat) }}
                                         {% endif %}
                                     {% endif %}
                                 </span>

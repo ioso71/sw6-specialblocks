@@ -24,6 +24,31 @@ class SpecialBlocks extends Plugin
     public function uninstall(UninstallContext $uninstallContext): void
     {
         parent::uninstall($uninstallContext);
+
+        if ($uninstallContext->keepUserData()) {
+            return;
+        }
+
+        $this->removeMediaFolder($uninstallContext->getContext());
+    }
+
+    private function removeMediaFolder(Context $context): void
+    {
+        /** @var EntityRepository $mediaDefaultFolderRepository */
+        $mediaDefaultFolderRepository = $this->container->get('media_default_folder.repository');
+
+        $criteria = new Criteria();
+        $criteria->addFilter(new EqualsFilter('entity', 'special_blocks_video'));
+
+        $defaultFolder = $mediaDefaultFolderRepository->search($criteria, $context)->first();
+
+        if (!$defaultFolder instanceof MediaDefaultFolderEntity || !$defaultFolder->getFolderId()) {
+            return;
+        }
+
+        /** @var EntityRepository $mediaFolderRepository */
+        $mediaFolderRepository = $this->container->get('media_folder.repository');
+        $mediaFolderRepository->delete([['id' => $defaultFolder->getFolderId()]], $context);
     }
 
     private function createMediaFolder(Context $context): void
