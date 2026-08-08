@@ -2,30 +2,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
-## [1.4.0] - 2025-12-27
+## [1.4.0] - 2026-08-08
 
-### Hinzugefügt
-- **Intelligente Produkt-Ladung** im HTML/Twig-Element via Element Resolver
-- Automatische Produkt-Ladung auf Kategorie-Seiten (`element.data.categoryProducts`)
-- Manuelle Produkt-Ladung via Kategorie-ID Konfiguration (`element.data.customCategoryProducts`)
-- Produkte gruppiert nach Kategorien verfügbar (`element.data.productsByCategory`)
-- Konfigurierbare Optionen im Admin:
-  - **Kategorie-ID** (optional) - Lädt Produkte einer spezifischen Kategorie
-  - **Produkt-Limit** (1-100, Standard: 24) - Maximale Anzahl geladener Produkte
-  - **Sortierung** - Name (A-Z, Z-A), Preis (auf-/absteigend), Neueste zuerst
-  - **Nur Angebote** - Filtert Produkte mit reduziertem Preis (listPrice > calculatedPrice)
-- CodeBlockStruct mit ProductCollection und CategoryEntity Support
-- Automatische Duplikat-Vermeidung bei Produkt-Gruppierung
+### Korrigiert
+- **Hinweis:** Frühere Fassungen dieses Changelogs beschrieben für 1.4.0 eine „intelligente Produkt-Ladung" im HTML/Twig-Element (Kategorie-basiertes Laden, Produkt-Limit, Sortierung, Angebotsfilter über einen neuen `CodeElementResolver`). Diese Funktionalität wurde **nie implementiert** – sie existierte nur als Dokumentation ohne zugehörigen Code. Der Eintrag wurde entfernt, um den Changelog wieder mit dem tatsächlichen Funktionsumfang in Einklang zu bringen. Das HTML/Twig-Element (`special-code`) bleibt weiterhin rein config-basiert (kein Element Resolver), wie seit 1.2.0.
 
-### Geändert
-- HTML/Twig-Element unterstützt nun Element Resolver (vorher absichtlich ohne Resolver)
-- Einstellungen-Tab erweitert mit Produkt-Lade-Optionen und Hilfe-Texten
-
-### Technisch
-- CodeElementResolver mit intelligentem collect() und enrich() Prozess
-- Unterstützung für ResolverContext zur Erkennung der aktuellen Seite
-- Produkt-Filterung nach Rabatt (listPrice vs. calculatedPrice)
-- Kategorie-basierte Produkt-Gruppierung mit alphabetischer Sortierung
+### Entfernt
+- Toter Code des nie verwendeten `special-twig-code`-Elements (Vorläufer von `special-code`, war nie im kompilierten Admin-Bundle enthalten)
 
 ## [1.3.3] - 2025-12-27
 
