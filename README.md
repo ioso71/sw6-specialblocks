@@ -1,17 +1,49 @@
 # Special Blocks für Shopware 6.7+
 
-**Aktuelle Version: 1.4.1**
+[![Lizenz: MIT](https://img.shields.io/github/license/ioso71/sw6-specialblocks?style=flat-square)](https://github.com/ioso71/sw6-specialblocks/blob/main/LICENSE)
+[![Letztes Release](https://img.shields.io/github/v/release/ioso71/sw6-specialblocks?style=flat-square)](https://github.com/ioso71/sw6-specialblocks/releases)
+[![Shopware 6.7+](https://img.shields.io/badge/Shopware-6.7%2B-189EFF?style=flat-square&logo=shopware&logoColor=white)](https://www.shopware.com/)
+![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)
+[![Sterne](https://img.shields.io/github/stars/ioso71/sw6-specialblocks?style=flat-square)](https://github.com/ioso71/sw6-specialblocks/stargazers)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Shopware Version](https://img.shields.io/badge/Shopware-6.7%2B-blue.svg)](https://www.shopware.com/)
+Vier zusätzliche Blöcke für die Shopware-Erlebniswelten: Video, Tabelle, Öffnungszeiten mit Live-Status und HTML/Twig. Kostenlos, ohne zusätzliches CSS-Framework und im Design Ihres Themes.
 
-Ein kostenloses Shopware 6.7+ Plugin, das die Erlebniswelten um essentielle CMS-Blöcke erweitert - **keine zusätzlichen CSS-Frameworks erforderlich!** Dieses Plugin integriert sich nahtlos in Ihr bestehendes Shopware-Theme und nutzt Ihr Design.
+> Mein Dankeschön an die großartige Shopware-Community: komplett kostenlos und Open Source. Nutzen, verändern und weitergeben ausdrücklich erwünscht.
 
-## Community Geschenk
+## Die Blöcke
 
-Dieses Plugin ist mein Weg **Danke** zu sagen an die großartige Shopware-Community, die immer hilfsbereit und unterstützend war. Es ist komplett kostenlos und Open Source - nutzen Sie es, modifizieren Sie es und teilen Sie es!
+| Block | Das kann er |
+|---|---|
+| Video | MP4 mit Autoplay, Loop, Stumm und Steuerung, eigene Maße und Seitenverhältnis |
+| Tabelle | Zeilen und Spalten frei wählbar, Stile Standard, Primary und Dark, gestreift oder umrandet |
+| Öffnungszeiten | Wochenplan mit Vor- und Nachmittag, Status "Geöffnet" oder "Geschlossen" in Echtzeit, Tabellen- oder Listenansicht, 12h oder 24h |
+| HTML/Twig | Eigener HTML-, CSS- und JavaScript-Code direkt in der Erlebniswelt, optional mit Twig |
 
-## Features
+Mehr dazu unter [Funktionen im Detail](#funktionen-im-detail).
+
+## Schnellstart
+
+1. Die neueste Version von den [Releases](../../releases) herunterladen
+2. ZIP in `custom/plugins/` entpacken
+3. Installieren und aktivieren:
+
+```bash
+bin/console plugin:refresh
+bin/console plugin:install --activate SpecialBlocks
+bin/console cache:clear
+```
+
+Alle Wege und die Asset-Kompilierung stehen unter [Installation](#installation).
+
+## Anforderungen
+
+- Shopware 6.7+
+- PHP 8.2+
+- Keine zusätzlichen Abhängigkeiten
+
+Änderungen: [Changelog](Changelog.md) · MIT-Lizenz: [LICENSE](LICENSE) · Weitere Projekte: [wendelken.net/projekte](https://wendelken.net/projekte/)
+
+## Funktionen im Detail
 
 ### Video Block
 
@@ -77,14 +109,14 @@ bin/console cache:clear
 
 ```bash
 bin/console bundle:dump
-bin/console asset:install
+bin/console assets:install
 ```
 
 ### Methode 2: Git Clone
 
 ```bash
 cd /pfad/zu/ihrem/shopware/custom/plugins
-git clone https://gitlab.com/mwendelken/specialblocks.git SpecialBlocks
+git clone https://github.com/ioso71/sw6-specialblocks.git SpecialBlocks
 cd /pfad/zu/ihrem/shopware
 bin/console plugin:refresh
 bin/console plugin:install --activate SpecialBlocks
@@ -148,12 +180,6 @@ bin/build-storefront.sh
 - Code-Editor mit Syntax-Highlighting für alle drei Sprachen
 - Tab-basierte Organisation für übersichtliche Code-Verwaltung
 
-## Systemanforderungen
-
-- **Shopware 6.7+** (Erforderlich)
-- PHP 8.1+
-- Keine zusätzlichen Abhängigkeiten
-
 ## Architektur
 
 Dieses Plugin folgt den Best Practices von Shopware 6.7+:
@@ -174,37 +200,6 @@ Einen Bug gefunden oder einen Feature-Wunsch? Bitte erstellen Sie ein Issue auf 
 - Theme-Informationen
 - Detaillierte Beschreibung des Problems
 - Schritte zur Reproduktion
-
-## Changelog
-
-### Version 1.3.0
-
-- Neuer Twig-String-Compiler mit Logging und Fallback für das HTML/Twig-Element
-- Twig-Hilfsfunktion `special_blocks_render_string` für kontextbewusstes Rendering
-- HTML/Twig-Block nutzt die neue Rendering-Pipeline für dynamische Inhalte
-
-### Version 1.2.0
-
-- **NEU**: HTML/Twig Code Block für benutzerdefinierten Code
-- Code-Editor mit Syntax-Highlighting für HTML, CSS und JavaScript
-- Optional aktivierbare Twig-Template-Kompilierung
-- Twig StringLoader-Integration für dynamische Inhalte
-- Tab-basierte Code-Verwaltung im Admin
-
-### Version 1.1.0
-
-- Verbesserungen und Bugfixes
-
-### Version 1.0.0
-
-- Erstveröffentlichung
-- Video Block mit vollständiger MP4-Unterstützung
-- Tabellen Block mit mehreren Styling-Optionen
-- Öffnungszeiten Block mit Status-Indikatoren
-- Vollständige Shopware 6.7+ Kompatibilität
-- Theme-Integrations-Unterstützung
-
-Siehe [Changelog.md](Changelog.md) für detaillierte Änderungen.
 
 ## Danksagungen
 
@@ -228,7 +223,7 @@ Besonderer Dank an:
 
 - Service-Registrierung in `services.xml` überprüfen
 - Cache leeren: `bin/console cache:clear`
-- Assets neu kompilieren: `bin/console bundle:dump && bin/console asset:install`
+- Assets neu kompilieren: `bin/console bundle:dump && bin/console assets:install`
 
 **Konfiguration wird nicht gespeichert:**
 
@@ -255,30 +250,11 @@ Bei Fragen oder Problemen:
 Dieses Projekt ist unter der MIT-Lizenz lizenziert - siehe [LICENSE](LICENSE) Datei für Details.  
 **Frei zu verwenden, zu modifizieren und zu verteilen** – unter Beibehaltung des Copyright-Hinweises.
 
-## Links
-
-- [GitLab Repository](https://github.com/ioso71/sw6-specialblocks)
-- [Probleme melden](https://github.com/ioso71/sw6-specialblocks/issues)
-- [Feature-Wünsche](https://github.com/ioso71/sw6-specialblocks/issues)
-
-## Die Community unterstützen
-
-Wenn Ihnen dieses Plugin hilft, erwägen Sie:
-
-- Dieses Repository mit einem Stern versehen
-- Bugs melden oder Verbesserungen vorschlagen
-- Code oder Dokumentation beitragen
-- Mit anderen Shopware-Entwicklern teilen
-
 ---
 
-**Mit Herz für die Shopware-Community erstellt**
+Mit Herz für die Shopware-Community erstellt von [Wendelken Dienstleistungen](https://wendelken.net). Wenn Ihnen das Plugin hilft: Stern vergeben ⭐, Fehler melden oder Verbesserungen vorschlagen.
 
-**Version:** 1.4.1
-**Autor:** Wendelken Dienstleistungen
-**Website:** https://wendelken.net
-
-Hat dir das Plugin Zeit gespart oder graue Haare verhindert?  
+Hat dir das Plugin Zeit gespart oder graue Haare verhindert?
 Dann sag einfach „Danke“ mit einem Kaffee ☕ 😄
 
 <a href="https://www.buymeacoffee.com/mwendelken" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174"></a>
