@@ -8,8 +8,6 @@
 
 Ein **kostenloses, quelloffenes** Plugin, das die Shopware-Erlebniswelten um vier Elemente erweitert, die im Standard fehlen: **MP4-Video, Tabelle, Öffnungszeiten und HTML/CSS/JS-Code mit optionalem Twig**. Kein zusätzliches CSS-Framework: Die Elemente übernehmen das Design Ihres Themes.
 
-![Special Blocks im Überblick](docs/screenshots/overview.png)
-
 ## Community-Geschenk
 
 Dieses Plugin ist mein **Dankeschön** an die Shopware-Community, die immer hilfsbereit war. Es ist komplett kostenlos und steht unter MIT-Lizenz: nutzen, anpassen, weitergeben.
@@ -20,25 +18,17 @@ Dieses Plugin ist mein **Dankeschön** an die Shopware-Community, die immer hilf
 
 MP4-Videos aus der Medienverwaltung einbinden, mit Autoplay, Loop, Stummschaltung und Steuerelementen. Responsiv, mit individueller Breite und Höhe.
 
-![Video-Element](docs/screenshots/video.png)
-
 ### Tabelle
 
 Tabellen mit frei konfigurierbaren Zeilen und Spalten. Stile Standard, Primary und Dark in Ihren Theme-Farben, gestreift oder umrandet, voll responsiv. Ideal für Preis- und Vergleichstabellen.
-
-![Tabellen-Element](docs/screenshots/table.png)
 
 ### Öffnungszeiten
 
 Wochenplan mit Vormittag/Nachmittag, Live-Anzeige „Geöffnet/Geschlossen“, Tabellen- oder Listenansicht, 12h- oder 24h-Format und eigene Statusfarben. Ideal für Ladengeschäfte, Restaurants und Dienstleister.
 
-![Öffnungszeiten-Element](docs/screenshots/opening-hours.png)
-
 ### HTML/CSS/JS-Code mit Twig
 
 Eigener HTML-, CSS- und JavaScript-Code direkt in der Erlebniswelt, mit Code-Editor und Syntax-Highlighting im Admin. Optional wird der Code als Twig gerendert, in einer **abgesicherten Sandbox** mit Zugriff auf `page` und `context`. Bei Template-Fehlern greift ein Fallback, Fehler werden geloggt.
-
-![Code-Element](docs/screenshots/code.png)
 
 ## Systemanforderungen
 

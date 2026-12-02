@@ -8,8 +8,6 @@
 
 A **free and open-source** plugin that adds four CMS elements to Shopware's Shopping Experiences that are missing out of the box: **MP4 video, table, opening hours, and custom HTML/CSS/JS code with optional Twig**. No extra CSS framework: the elements pick up your theme's styling.
 
-![Special Blocks overview](docs/screenshots/overview.png)
-
 ## A gift to the community
 
 This plugin is my way of saying **thank you** to the Shopware community, which has always been helpful and supportive. It is completely free and MIT licensed: use it, modify it, share it.
@@ -20,25 +18,17 @@ This plugin is my way of saying **thank you** to the Shopware community, which h
 
 Embed MP4 videos from the media library, with autoplay, loop, mute and controls. Responsive, with custom width and height.
 
-![Video element](docs/screenshots/video.png)
-
 ### Table
 
 Tables with freely configurable rows and columns. Default, Primary and Dark styles in your theme colors, striped or bordered, fully responsive. Great for pricing and comparison tables.
-
-![Table element](docs/screenshots/table.png)
 
 ### Opening hours
 
 Weekly schedule with morning/afternoon slots, a live "open/closed" indicator, table or list layout, 12h or 24h format, and custom status colors. Great for shops, restaurants and service businesses.
 
-![Opening hours element](docs/screenshots/opening-hours.png)
-
 ### HTML/CSS/JS code with Twig
 
 Custom HTML, CSS and JavaScript right inside a Shopping Experience, with a syntax-highlighting code editor in the admin. Optionally the code is rendered as Twig, in a **locked-down sandbox** with access to `page` and `context`. Template errors fall back gracefully and are logged.
-
-![Code element](docs/screenshots/code.png)
 
 ## Requirements
 
