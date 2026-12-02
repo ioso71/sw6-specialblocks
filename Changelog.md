@@ -2,7 +2,10 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
-## [Unreleased]
+## [1.4.2] - 2026-12-02
+
+### Behoben
+- Öffnungszeiten-Element: Die Auswahlfelder „Darstellungsart“ und „Uhrzeitformat“ im Admin zeigten den gespeicherten Wert nicht an und ließen sich nicht ändern (`v-model` statt `v-model:value` an `sw-single-select`, dazu entfernter Vue-2-Aufruf `this.$set`). Die Felder sind wieder bedienbar.
 
 ### Geändert
 - Dokumentation: README jetzt zweisprachig (`README.md` englisch, `README.de.md` deutsch), Screenshots unter `docs/screenshots/` vorgesehen.

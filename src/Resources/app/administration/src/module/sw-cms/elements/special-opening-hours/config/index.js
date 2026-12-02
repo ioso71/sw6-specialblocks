@@ -42,7 +42,7 @@ Component.register('sw-cms-el-config-special-opening-hours', {
                 return this.element?.config?.displayStyle?.value || 'table';
             },
             set(value) {
-                this.$set(this.element.config.displayStyle, 'value', value);
+                this.element.config.displayStyle.value = value;
                 this.onElementUpdate(this.element);
             }
         },
@@ -52,7 +52,7 @@ Component.register('sw-cms-el-config-special-opening-hours', {
                 return this.element?.config?.timeFormat?.value || '24h';
             },
             set(value) {
-                this.$set(this.element.config.timeFormat, 'value', value);
+                this.element.config.timeFormat.value = value;
                 this.onElementUpdate(this.element);
             }
         }
@@ -95,14 +95,6 @@ Component.register('sw-cms-el-config-special-opening-hours', {
             const configKey = `${day}_${period}_${type}`;
             this.element.config[configKey].value = value;
             this.onElementUpdate(this.element);
-        },
-
-        onDisplayStyleChange(value) {
-            this.currentDisplayStyle = value;
-        },
-
-        onTimeFormatChange(value) {
-            this.currentTimeFormat = value;
         }
     }
 });

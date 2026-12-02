@@ -7,13 +7,12 @@
 
                 <div class="sw-cms-el-config-special-opening-hours__display-settings__column">
                     <sw-single-select
-                        v-model="currentDisplayStyle"
+                        v-model:value="currentDisplayStyle"
                         :options="displayStyleOptions"
                         :label="$t('specialBlocks.openingHours.config.displayStyle.label')"
                         :placeholder="$t('specialBlocks.openingHours.config.displayStyle.placeholder')"
                         labelProperty="label"
-                        valueProperty="value"
-                        @change="onDisplayStyleChange">
+                        valueProperty="value">
                     </sw-single-select>
                 </div>
 
@@ -32,13 +31,12 @@
 
                 <div class="sw-cms-el-config-special-opening-hours__display-settings__column">
                     <sw-single-select
-                        v-model="currentTimeFormat"
+                        v-model:value="currentTimeFormat"
                         :options="timeFormatOptions"
                         :label="$t('specialBlocks.openingHours.config.timeFormat.label')"
                         :placeholder="$t('specialBlocks.openingHours.config.timeFormat.placeholder')"
                         labelProperty="label"
-                        valueProperty="value"
-                        @change="onTimeFormatChange">
+                        valueProperty="value">
                     </sw-single-select>
                 </div>
 
