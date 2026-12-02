@@ -94,6 +94,16 @@ Locale.extend('de-DE', {
                 'bordered': {
                     'label': 'Mit Rahmen',
                     'helpText': 'Rahmen um Tabellenzellen anzeigen'
+                },
+                'ui': {
+                    'styleDefault': 'Standard',
+                    'add': 'Hinzufügen',
+                    'delete': 'Löschen',
+                    'addColumn': 'Neue Spalte hinzufügen',
+                    'addRow': 'Neue Zeile hinzufügen',
+                    'row': 'Zeile {number}',
+                    'deleteRow': 'Zeile löschen',
+                    'column': 'Spalte {number}'
                 }
             }
         },
@@ -126,12 +136,23 @@ Locale.extend('de-DE', {
                 },
                 'timeTo': 'bis',
                 'open': 'Geöffnet',
-                'closed': 'Geschlossen'
+                'closed': 'Geschlossen',
+                'openUntil': 'Geöffnet bis {time}',
+                'enabled': 'Aktiviert',
+                'displayStyleOptions': {
+                    'table': 'Tabelle',
+                    'list': 'Liste'
+                },
+                'timeFormatOptions': {
+                    '24h': '24-Stunden-Format',
+                    '12h': '12-Stunden-Format'
+                }
             }
         },
         'htmlTwig': {
             'label': 'HTML/Twig Code',
-            'description': 'Benutzerdefinierter HTML, CSS und JavaScript Code mit optionaler Twig-Unterstützung'
+            'description': 'Benutzerdefinierter HTML, CSS und JavaScript Code mit optionaler Twig-Unterstützung',
+            'empty': 'Kein Code vorhanden'
         }
     }
 });
@@ -220,6 +241,16 @@ Locale.extend('en-GB', {
                 'bordered': {
                     'label': 'Bordered',
                     'helpText': 'Show borders around table cells'
+                },
+                'ui': {
+                    'styleDefault': 'Default',
+                    'add': 'Add',
+                    'delete': 'Delete',
+                    'addColumn': 'Add new column',
+                    'addRow': 'Add new row',
+                    'row': 'Row {number}',
+                    'deleteRow': 'Delete row',
+                    'column': 'Column {number}'
                 }
             }
         },
@@ -252,12 +283,23 @@ Locale.extend('en-GB', {
                 },
                 'timeTo': 'to',
                 'open': 'Open',
-                'closed': 'Closed'
+                'closed': 'Closed',
+                'openUntil': 'Open until {time}',
+                'enabled': 'Enabled',
+                'displayStyleOptions': {
+                    'table': 'Table',
+                    'list': 'List'
+                },
+                'timeFormatOptions': {
+                    '24h': '24-hour format',
+                    '12h': '12-hour format'
+                }
             }
         },
         'htmlTwig': {
             'label': 'HTML/Twig Code',
-            'description': 'Custom HTML, CSS and JavaScript code with optional Twig support'
+            'description': 'Custom HTML, CSS and JavaScript code with optional Twig support',
+            'empty': 'No code available'
         }
     }
 });

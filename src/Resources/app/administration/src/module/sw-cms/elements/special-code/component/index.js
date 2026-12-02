@@ -21,7 +21,7 @@ Component.register('sw-cms-el-special-code', {
             if (css) preview += `\nCSS: ${css.substring(0, 50)}...`;
             if (js) preview += `\nJS: ${js.substring(0, 50)}...`;
 
-            return preview || 'Kein Code vorhanden';
+            return preview || this.$t('specialBlocks.htmlTwig.empty');
         }
     },
 

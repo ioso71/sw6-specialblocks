@@ -8,7 +8,7 @@
             
             <!-- Status indicator -->
             <circle cx="105" cy="15" r="3" fill="#28a745"/>
-            <text x="80" y="19" font-size="8" fill="#155724" font-weight="bold">GEÖFFNET</text>
+            <text x="80" y="19" font-size="8" fill="#155724" font-weight="bold">{{ $t('specialBlocks.openingHours.config.open').toUpperCase() }}</text>
             
             <!-- Schedule table preview -->
             <rect x="5" y="30" width="110" height="12" fill="#f8f9fa" stroke="#dee2e6" stroke-width="0.5"/>
@@ -20,17 +20,17 @@
             <line x1="45" y1="30" x2="45" y2="78" stroke="#dee2e6" stroke-width="0.5"/>
             
             <!-- Mock text -->
-            <text x="8" y="38" font-size="6" fill="#495057">Mo</text>
+            <text x="8" y="38" font-size="6" fill="#495057">{{ $t('specialBlocks.openingHours.config.days.monday').slice(0, 2) }}</text>
             <text x="48" y="38" font-size="6" fill="#495057">09:00-12:00, 14:00-18:00</text>
             
-            <text x="8" y="50" font-size="6" fill="#495057">Di</text>
+            <text x="8" y="50" font-size="6" fill="#495057">{{ $t('specialBlocks.openingHours.config.days.tuesday').slice(0, 2) }}</text>
             <text x="48" y="50" font-size="6" fill="#495057">09:00-12:00, 14:00-18:00</text>
             
-            <text x="8" y="62" font-size="6" fill="#495057">Mi</text>
+            <text x="8" y="62" font-size="6" fill="#495057">{{ $t('specialBlocks.openingHours.config.days.wednesday').slice(0, 2) }}</text>
             <text x="48" y="62" font-size="6" fill="#495057">09:00-12:00, 14:00-18:00</text>
             
-            <text x="8" y="74" font-size="6" fill="#6c757d" font-style="italic">So</text>
-            <text x="48" y="74" font-size="6" fill="#6c757d" font-style="italic">Geschlossen</text>
+            <text x="8" y="74" font-size="6" fill="#6c757d" font-style="italic">{{ $t('specialBlocks.openingHours.config.days.sunday').slice(0, 2) }}</text>
+            <text x="48" y="74" font-size="6" fill="#6c757d" font-style="italic">{{ $t('specialBlocks.openingHours.config.closed') }}</text>
         </svg>
     </div>
 {% endblock %}

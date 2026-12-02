@@ -12,20 +12,17 @@ Component.register('sw-cms-el-special-opening-hours', {
 
     data() {
         return {
-            days: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'],
-            dayLabels: {
-                monday: 'Montag',
-                tuesday: 'Dienstag',
-                wednesday: 'Mittwoch', 
-                thursday: 'Donnerstag',
-                friday: 'Freitag',
-                saturday: 'Samstag',
-                sunday: 'Sonntag'
-            }
+            days: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
         };
     },
 
     computed: {
+        dayLabels() {
+            return Object.fromEntries(
+                this.days.map((day) => [day, this.$t(`specialBlocks.openingHours.config.days.${day}`)])
+            );
+        },
+
         openingHoursData() {
             const schedule = {};
             

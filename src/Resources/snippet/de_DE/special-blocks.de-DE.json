@@ -86,6 +86,8 @@
             "label": "Öffnungszeiten",
             "description": "Zeigt wöchentliche Öffnungszeiten an",
             "closed": "Geschlossen",
+            "openUntil": "Geöffnet bis %time%",
+            "noData": "Keine Öffnungszeiten konfiguriert. Bitte konfigurieren Sie die Öffnungszeiten.",
             "days": {
                 "monday": "Montag",
                 "tuesday": "Dienstag",

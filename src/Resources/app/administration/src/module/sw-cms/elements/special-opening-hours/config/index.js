@@ -12,31 +12,25 @@ Component.register('sw-cms-el-config-special-opening-hours', {
 
     data() {
         return {
-            days: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'],
-            displayStyleOptions: [
-                {
-                    value: 'table',
-                    label: 'Tabelle'
-                },
-                {
-                    value: 'list',
-                    label: 'Liste'
-                }
-            ],
-            timeFormatOptions: [
-                {
-                    value: '24h',
-                    label: '24-Stunden-Format'
-                },
-                {
-                    value: '12h',
-                    label: '12-Stunden-Format'
-                }
-            ]
+            days: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
         };
     },
 
     computed: {
+        displayStyleOptions() {
+            return ['table', 'list'].map((value) => ({
+                value,
+                label: this.$t(`specialBlocks.openingHours.config.displayStyleOptions.${value}`)
+            }));
+        },
+
+        timeFormatOptions() {
+            return ['24h', '12h'].map((value) => ({
+                value,
+                label: this.$t(`specialBlocks.openingHours.config.timeFormatOptions.${value}`)
+            }));
+        },
+
         currentDisplayStyle: {
             get() {
                 return this.element?.config?.displayStyle?.value || 'table';

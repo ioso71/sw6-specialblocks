@@ -29,7 +29,7 @@
             </div>
         {% else %}
             <div class="cms-element-special-table-placeholder">
-                <p>Keine Tabellendaten verfügbar. Bitte konfigurieren Sie die Tabelle.</p>
+                <p>{{ 'specialBlocks.table.noDataAvailable'|trans|sw_sanitize }}</p>
             </div>
         {% endif %}
     </div>

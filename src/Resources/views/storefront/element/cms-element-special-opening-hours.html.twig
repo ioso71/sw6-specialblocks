@@ -58,9 +58,9 @@
                 <span class="status-indicator"></span>
                 <strong>
                     {% if isOpen %}
-                        Geöffnet bis {{ helpers.formatTime(nextCloseTime, timeFormat) }}
+                        {{ 'specialBlocks.openingHours.openUntil'|trans({'%time%': helpers.formatTime(nextCloseTime, timeFormat)})|sw_sanitize }}
                     {% else %}
-                        Geschlossen
+                        {{ 'specialBlocks.openingHours.closed'|trans|sw_sanitize }}
                     {% endif %}
                 </strong>
             </div>
@@ -74,17 +74,11 @@
                             {% for dayKey, dayData in element.data.weeklySchedule %}
                                 <tr class="opening-hours-day">
                                     <td class="day-name">
-                                        {% if dayKey == 'monday' %}Montag{% endif %}
-                                        {% if dayKey == 'tuesday' %}Dienstag{% endif %}
-                                        {% if dayKey == 'wednesday' %}Mittwoch{% endif %}
-                                        {% if dayKey == 'thursday' %}Donnerstag{% endif %}
-                                        {% if dayKey == 'friday' %}Freitag{% endif %}
-                                        {% if dayKey == 'saturday' %}Samstag{% endif %}
-                                        {% if dayKey == 'sunday' %}Sonntag{% endif %}
+                                        {{ ('specialBlocks.openingHours.days.' ~ dayKey)|trans|sw_sanitize }}
                                     </td>
                                     <td class="day-hours">
                                         {% if dayData.closed %}
-                                            <span class="closed">Geschlossen</span>
+                                            <span class="closed">{{ 'specialBlocks.openingHours.closed'|trans|sw_sanitize }}</span>
                                         {% else %}
                                             {% set morningOpen = dayData.morning.open|default('') %}
                                             {% set morningClose = dayData.morning.close|default('') %}
@@ -121,16 +115,10 @@
                     {% for dayKey, dayData in element.data.weeklySchedule %}
                         <div class="opening-hours-day-item">
                             <strong class="day-name">
-                                {% if dayKey == 'monday' %}Montag{% endif %}
-                                {% if dayKey == 'tuesday' %}Dienstag{% endif %}
-                                {% if dayKey == 'wednesday' %}Mittwoch{% endif %}
-                                {% if dayKey == 'thursday' %}Donnerstag{% endif %}
-                                {% if dayKey == 'friday' %}Freitag{% endif %}
-                                {% if dayKey == 'saturday' %}Samstag{% endif %}
-                                {% if dayKey == 'sunday' %}Sonntag{% endif %}:
+                                {{ ('specialBlocks.openingHours.days.' ~ dayKey)|trans|sw_sanitize }}:
                             </strong>
                             {% if dayData.closed %}
-                                <span class="closed">Geschlossen</span>
+                                <span class="closed">{{ 'specialBlocks.openingHours.closed'|trans|sw_sanitize }}</span>
                             {% else %}
                                 {% set morningOpen = dayData.morning.open|default('') %}
                                 {% set morningClose = dayData.morning.close|default('') %}
@@ -160,7 +148,7 @@
             {% endif %}
         {% else %}
             <div class="cms-element-special-opening-hours-placeholder">
-                <p>Keine Öffnungszeiten konfiguriert. Bitte konfigurieren Sie die Öffnungszeiten.</p>
+                <p>{{ 'specialBlocks.openingHours.noData'|trans|sw_sanitize }}</p>
             </div>
         {% endif %}
     </div>

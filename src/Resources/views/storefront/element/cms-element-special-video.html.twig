@@ -9,11 +9,11 @@
                 {% if element.data.loop %}loop{% endif %}
                 style="width: {{ element.data.width|default('100%') }}; height: {{ element.data.height|default('auto') }};">
                 <source src="{{ element.data.media.url }}" type="video/mp4">
-                Ihr Browser unterstützt das Video-Tag nicht.
+                {{ 'specialBlocks.video.browserNotSupported'|trans|sw_sanitize }}
             </video>
         {% else %}
             <div class="cms-element-special-video-placeholder">
-                <p>Kein Video ausgewählt. Bitte konfigurieren Sie das Video-Element.</p>
+                <p>{{ 'specialBlocks.video.noVideoSelected'|trans|sw_sanitize }}</p>
             </div>
         {% endif %}
     </div>

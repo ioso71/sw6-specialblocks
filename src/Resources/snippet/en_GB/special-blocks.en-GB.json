@@ -86,6 +86,8 @@
             "label": "Opening Hours",
             "description": "Displays weekly opening hours",
             "closed": "Closed",
+            "openUntil": "Open until %time%",
+            "noData": "No opening hours configured. Please configure the opening hours.",
             "days": {
                 "monday": "Monday",
                 "tuesday": "Tuesday",
