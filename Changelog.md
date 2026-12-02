@@ -2,6 +2,12 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
+## [Unreleased]
+
+### Geändert
+- Dokumentation: README jetzt zweisprachig (`README.md` englisch, `README.de.md` deutsch), Screenshots unter `docs/screenshots/` vorgesehen.
+- `composer.json`: PHP-Mindestversion `>=8.2` (Voraussetzung von Shopware 6.7) ergänzt, englische Beschreibung, `keywords`, Support-Link auf GitHub Issues.
+
 ## [1.4.1] - 2026-08-08
 
 ### Sicherheit

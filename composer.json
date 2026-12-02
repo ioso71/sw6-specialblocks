@@ -1,8 +1,9 @@
 {
 	"name": "wendelken/special-blocks",
-	"description": "Shopware 6.7+ Plugin mit speziellen Elementen: MP4-Video, Tabelle, Öffnungszeiten, HTML/Twig für Erlebniswelten.",
+	"description": "Free Shopware 6.7 plugin adding CMS elements for Shopping Experiences: MP4 video, table, opening hours and HTML/Twig code.",
 	"type": "shopware-platform-plugin",
     "license": "MIT",
+    "keywords": ["shopware", "shopware6", "shopware-plugin", "cms", "shopping-experiences", "opening-hours", "video", "table", "twig"],
     "version": "1.4.1",
 	"authors": [
 		{
@@ -11,6 +12,7 @@
 		}
 	],
 	"require": {
+		"php": ">=8.2",
 		"shopware/core": "~6.7"
 	},
 	"autoload": {
@@ -27,15 +29,15 @@
         },
         "description": {
             "de-DE": "Erweitert die Erlebniswelten um spezielle Elemente: MP4-Video, Tabelle, Öffnungszeiten und HTML/Twig Code",
-            "en-GB": "Adds special elements to the worlds of experience: MP4 video, table, opening hours and HTML/Twig code"
+            "en-GB": "Adds special elements to Shopping Experiences: MP4 video, table, opening hours and HTML/Twig code"
         },
         "manufacturerLink": {
             "de-DE": "https://wendelken.net",
             "en-GB": "https://wendelken.net"
         },
         "supportLink": {
-            "de-DE": "https://wendelken.net",
-            "en-GB": "https://wendelken.net"
+            "de-DE": "https://github.com/ioso71/sw6-specialblocks/issues",
+            "en-GB": "https://github.com/ioso71/sw6-specialblocks/issues"
         }
 	}
 }
