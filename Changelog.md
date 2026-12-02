@@ -5,7 +5,7 @@ Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert
 ## [1.5.0] - 2026-12-02
 
 ### Geändert
-- Mehrsprachigkeit: Die Storefront-Ausgabe von Öffnungszeiten, Tabelle und Video ist nicht mehr fest deutsch, sondern kommt aus den Snippets (Deutsch und Englisch). Für alle anderen Sprachen greift der englische Rückfall des Shops. Neue Snippet-Schlüssel  und .
+- Mehrsprachigkeit: Die Storefront-Ausgabe von Öffnungszeiten, Tabelle und Video ist nicht mehr fest deutsch, sondern kommt aus den Snippets (Deutsch und Englisch). Für alle anderen Sprachen greift der englische Rückfall des Shops. Neue Snippet-Schlüssel `specialBlocks.openingHours.openUntil` und `specialBlocks.openingHours.noData`.
 - Admin: Auswahllisten, Beschriftungen und Platzhalter der Elemente Öffnungszeiten, Tabelle und Code sind übersetzt (Deutsch und Englisch). Bisher standen sie fest deutsch im Code.
 - Hinweis: Die Startwerte eines neuen Tabellen-Elements („Spalte 1“, „Zeile 1, Spalte 1“) bleiben deutsch, sie sind Inhalt und keine Oberfläche.
 
