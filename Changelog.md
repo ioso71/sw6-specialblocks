@@ -2,6 +2,15 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
+## [1.5.2] - 2026-12-05
+
+### Geändert
+- Aufräumen: Nicht mehr genutzte Altlasten entfernt: `Resources/config/administration.xml` (verwies auf eine nicht vorhandene Datei, das Admin-JS baut Shopware 6.7 per Vite aus `main.js`), `app/administration/build.js` und `package.json` (alter esbuild-Build), leere Platzhalter im Storefront-Ordner (`app/storefront/src/main.js` und die leere `dist`-Datei). Auf Installationen, die per Datei-Kopie aktualisiert werden, bleiben die alten Dateien liegen, sie sind ohne Wirkung.
+- Debug-Ausgabe (`console.debug`) im Admin entfernt, Code-Kommentar ohne interne Verweise.
+- `composer.json`: `shopware/administration` und `shopware/storefront` (`~6.7`) als Abhängigkeiten ergänzt.
+- `.gitattributes` mit `export-ignore` (`docs/`, `images/` u. a.), damit Entwicklungsdateien nicht im Release-Archiv landen.
+- README (Deutsch und Englisch): Abschnitte „Hinweise“ (Cache-Effekt beim Öffnungszeiten-Status, Grenzen der Twig-Sandbox) und „Update und Deinstallation“ (inklusive Medienordner), doppelte Variantennummer im auskommentierten Composer-Block bereinigt.
+
 ## [1.5.1] - 2026-12-03
 
 ### Behoben

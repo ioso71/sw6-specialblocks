@@ -67,8 +67,8 @@ bin/console plugin:install --activate SpecialBlocks
 bin/console cache:clear
 ```
 
-<!-- Enable once the package is on Packagist:
-### Option 2: Composer
+<!-- Enable once the package is on Packagist (then renumber to Option 2 / Option 3):
+### Composer
 
 ```bash
 composer require wendelken/special-blocks
@@ -107,6 +107,18 @@ bin/console cache:clear
 **Opening hours:** times per day (morning/afternoon), closed days, table or list layout, status indicator, 12h/24h. Status colors are set in the plugin configuration.
 
 **HTML/Twig code:** separate tabs for HTML, CSS (wrapped in `<style>`) and JavaScript (wrapped in `<script>`), plus a toggle for Twig rendering.
+
+### Notes
+
+**Opening hours and caching:** the "open/closed" status is calculated on the server when the page is rendered, using the server time zone. If the page is served from Shopware's HTTP cache, the status stays as it was when the page was cached. Keep the cache lifetime of pages with this element short, or accept a slightly outdated status.
+
+**Twig sandbox:** Twig code in the code element only has access to `page` and `context` and to Twig's core tags, filters and functions. Shopware-specific functions such as `seoUrl()` or `asset()` are not available.
+
+## Updating and uninstalling
+
+**Update:** install the new ZIP over the old one (or `git pull` for Git installs), then run `bin/console plugin:update SpecialBlocks` and `bin/console cache:clear`. Git installs also need `bin/build-administration.sh`.
+
+**Uninstall:** when you uninstall without choosing to keep the data, the plugin removes the "Video" media folder. The video files themselves are not deleted by the plugin and stay in the media library. Your saved layouts keep the element data.
 
 ## Troubleshooting
 

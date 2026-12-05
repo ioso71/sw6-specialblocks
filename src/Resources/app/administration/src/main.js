@@ -4,9 +4,6 @@ import './module/sw-cms/elements/special-table';
 import './module/sw-cms/elements/special-opening-hours';
 import './module/sw-cms/elements/special-code';
 
-// build sanity check token: SPECIALBLOCKS_MAIN_JS_USED
-console.debug('SpecialBlocks admin main.js loaded');
-
 // Register Translations
 const { Locale } = Shopware;
 

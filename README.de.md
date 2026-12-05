@@ -67,8 +67,8 @@ bin/console plugin:install --activate SpecialBlocks
 bin/console cache:clear
 ```
 
-<!-- Freischalten, sobald das Paket auf Packagist ist:
-### Variante 2: Composer
+<!-- Freischalten, sobald das Paket auf Packagist ist (dann Variante 2 / Variante 3 neu nummerieren):
+### Composer
 
 ```bash
 composer require wendelken/special-blocks
@@ -107,6 +107,18 @@ bin/console cache:clear
 **Öffnungszeiten:** Zeiten je Tag (Vormittag/Nachmittag), geschlossene Tage, Tabellen- oder Listenansicht, Statusanzeige, 12h/24h. Die Statusfarben stehen in der Plugin-Konfiguration.
 
 **HTML/Twig-Code:** getrennte Tabs für HTML, CSS (wird in `<style>` eingebettet) und JavaScript (wird in `<script>` eingebettet), Schalter für Twig-Rendering.
+
+### Hinweise
+
+**Öffnungszeiten und Cache:** Der Status „geöffnet/geschlossen“ wird beim Rendern der Seite auf dem Server berechnet, mit der Zeitzone des Servers. Wird die Seite aus dem HTTP-Cache von Shopware ausgeliefert, bleibt der Status auf dem Stand zum Zeitpunkt des Cachens. Die Cache-Dauer von Seiten mit diesem Element daher kurz halten oder einen leicht veralteten Status in Kauf nehmen.
+
+**Twig-Sandbox:** Twig-Code im Code-Element hat nur Zugriff auf `page` und `context` sowie auf die Core-Tags, -Filter und -Funktionen von Twig. Shopware-spezifische Funktionen wie `seoUrl()` oder `asset()` stehen nicht zur Verfügung.
+
+## Update und Deinstallation
+
+**Update:** Neue ZIP über die alte installieren (bei Git-Installation `git pull`), dann `bin/console plugin:update SpecialBlocks` und `bin/console cache:clear`. Bei Git-Installation zusätzlich `bin/build-administration.sh`.
+
+**Deinstallation:** Wird ohne die Option „Daten behalten“ deinstalliert, entfernt das Plugin den Medienordner „Video“. Die Videodateien selbst löscht das Plugin nicht, sie bleiben in der Medienverwaltung. Gespeicherte Erlebniswelten behalten die Elementdaten.
 
 ## Fehlerbehebung
 

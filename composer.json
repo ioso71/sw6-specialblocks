@@ -4,7 +4,7 @@
 	"type": "shopware-platform-plugin",
     "license": "MIT",
     "keywords": ["shopware", "shopware6", "shopware-plugin", "cms", "shopping-experiences", "opening-hours", "video", "table", "twig"],
-    "version": "1.5.1",
+    "version": "1.5.2",
 	"authors": [
 		{
 		"name": "Wendelken Dienstleistungen",
@@ -13,7 +13,9 @@
 	],
 	"require": {
 		"php": ">=8.2",
-		"shopware/core": "~6.7"
+		"shopware/core": "~6.7",
+		"shopware/administration": "~6.7",
+		"shopware/storefront": "~6.7"
 	},
 	"autoload": {
 		"psr-4": {

@@ -1,0 +1,7 @@
+# Nicht ins Release-Archiv (git archive) aufnehmen
+/docs export-ignore
+/images export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/CLAUDE.md export-ignore
+/onlydev export-ignore

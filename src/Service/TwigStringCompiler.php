@@ -23,7 +23,7 @@ use Twig\Sandbox\SecurityPolicyInterface;
  * "Custom Code"-Widget), die Sandbox verhindert aber Missbrauch von Twig-Konstrukten
  * außerhalb des Anwendungsfalls (z. B. {% include %} beliebiger Templates, {{ dump() }},
  * unerwartete Funktionsaufrufe) – keine vollständige Isolation gegen einen bösartigen
- * CMS-Editor, siehe Obsidian "Probleme & Lösungen" für die Abwägung.
+ * CMS-Editor. Das Code-Element ist ausdrücklich Administratoren vorbehalten.
  *
  * Hinweis: Shopware-spezifische Twig-Funktionen/-Filter (z. B. seoUrl, asset) sind in
  * dieser isolierten Environment nicht verfügbar, nur Twigs Core-Funktionen/-Filter.
