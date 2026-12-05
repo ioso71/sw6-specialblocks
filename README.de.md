@@ -30,6 +30,22 @@ Wochenplan mit Vormittag/Nachmittag, Live-Anzeige „Geöffnet/Geschlossen“, T
 
 Eigener HTML-, CSS- und JavaScript-Code direkt in der Erlebniswelt, mit Code-Editor und Syntax-Highlighting im Admin. Optional wird der Code als Twig gerendert, in einer **abgesicherten Sandbox** mit Zugriff auf `page` und `context`. Bei Template-Fehlern greift ein Fallback, Fehler werden geloggt.
 
+## Screenshots
+
+![Übersicht: alle Elemente im Admin und in der Storefront](docs/screenshots/overview.png)
+
+![Video-Element: Einstellungen und Storefront](docs/screenshots/video.png)
+
+![Tabellen-Element](docs/screenshots/table.png)
+
+![Öffnungszeiten mit Status Geöffnet/Geschlossen](docs/screenshots/opening-hours.png)
+
+![HTML/CSS/JS-Code-Element mit Twig](docs/screenshots/code.png)
+
+### Video-Nachweis
+
+Die Demo-Videos in den Screenshots sind Testclips von [test-videos.co.uk](https://test-videos.co.uk/): *Big Buck Bunny* (Vorschau) und *Sintel* (Storefront), beide © Blender Foundation, [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/) ([peach.blender.org](https://peach.blender.org), [durian.blender.org](https://durian.blender.org)). Die Videos sind nicht Teil des Plugins.
+
 ## Systemanforderungen
 
 - Shopware 6.7

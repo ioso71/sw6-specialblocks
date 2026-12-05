@@ -30,6 +30,22 @@ Weekly schedule with morning/afternoon slots, a live "open/closed" indicator, ta
 
 Custom HTML, CSS and JavaScript right inside a Shopping Experience, with a syntax-highlighting code editor in the admin. Optionally the code is rendered as Twig, in a **locked-down sandbox** with access to `page` and `context`. Template errors fall back gracefully and are logged.
 
+## Screenshots
+
+![Overview: all elements in the admin and storefront](docs/screenshots/overview.png)
+
+![Video element: settings and storefront](docs/screenshots/video.png)
+
+![Table element](docs/screenshots/table.png)
+
+![Opening hours with open/closed status](docs/screenshots/opening-hours.png)
+
+![HTML/CSS/JS code element with Twig](docs/screenshots/code.png)
+
+### Video credits
+
+The demo videos in the screenshots are test clips from [test-videos.co.uk](https://test-videos.co.uk/): *Big Buck Bunny* (preview) and *Sintel* (storefront), both © Blender Foundation, [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/) ([peach.blender.org](https://peach.blender.org), [durian.blender.org](https://durian.blender.org)). The videos are not part of the plugin.
+
 ## Requirements
 
 - Shopware 6.7
