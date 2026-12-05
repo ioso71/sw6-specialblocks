@@ -112,6 +112,12 @@ bin/console cache:clear
 
 **Opening hours and caching:** the "open/closed" status is calculated on the server when the page is rendered, using the server time zone. If the page is served from Shopware's HTTP cache, the status stays as it was when the page was cached. Keep the cache lifetime of pages with this element short, or accept a slightly outdated status.
 
+**Video autoplay:** browsers only allow autoplay for muted videos. Enable "Muted" together with "Autoplay".
+
+**Code element and security:** the HTML, CSS and JavaScript of the code element are output unescaped. Only let trusted users edit Shopping Experiences.
+
+**Styling:** the storefront styles are compiled with your theme (`base.scss`). After an update, recompile the theme (`bin/console theme:compile`) if the elements look unstyled.
+
 **Twig sandbox:** Twig code in the code element only has access to `page` and `context` and to Twig's core tags, filters and functions. Shopware-specific functions such as `seoUrl()` or `asset()` are not available.
 
 ## Updating and uninstalling

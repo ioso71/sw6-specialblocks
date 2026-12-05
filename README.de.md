@@ -112,6 +112,12 @@ bin/console cache:clear
 
 **Öffnungszeiten und Cache:** Der Status „geöffnet/geschlossen“ wird beim Rendern der Seite auf dem Server berechnet, mit der Zeitzone des Servers. Wird die Seite aus dem HTTP-Cache von Shopware ausgeliefert, bleibt der Status auf dem Stand zum Zeitpunkt des Cachens. Die Cache-Dauer von Seiten mit diesem Element daher kurz halten oder einen leicht veralteten Status in Kauf nehmen.
 
+**Video-Autoplay:** Browser erlauben Autoplay nur bei stummen Videos. „Muted“ zusammen mit „Autoplay“ aktivieren.
+
+**Code-Element und Sicherheit:** HTML, CSS und JavaScript des Code-Elements werden ungefiltert ausgegeben. Das Bearbeiten von Erlebniswelten nur vertrauenswürdigen Nutzern erlauben.
+
+**Styling:** Die Storefront-Styles werden mit dem Theme kompiliert (`base.scss`). Nach einem Update das Theme neu kompilieren (`bin/console theme:compile`), falls die Elemente ungestylt aussehen.
+
 **Twig-Sandbox:** Twig-Code im Code-Element hat nur Zugriff auf `page` und `context` sowie auf die Core-Tags, -Filter und -Funktionen von Twig. Shopware-spezifische Funktionen wie `seoUrl()` oder `asset()` stehen nicht zur Verfügung.
 
 ## Update und Deinstallation

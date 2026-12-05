@@ -2,6 +2,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
+## [1.5.3] - 2026-12-05
+
+### Geändert
+- Storefront-CSS: Die Styles liegen jetzt als `app/storefront/src/scss/base.scss` (Shopware lädt diese Datei automatisch) und werden mit dem Theme kompiliert. Der `meta.html.twig`-Override mit dem `<link>` auf `public/css/special-blocks.css` entfällt. Nach dem Update das Theme neu kompilieren (`bin/console theme:compile`); der Inhalt der Styles ist unverändert.
+- Die gebauten Admin-Dateien (`public/administration/`, auch `.vite`) sind nicht mehr im Git-Repository, sie entstehen beim Admin-Build und liegen im Release-ZIP. `.gitignore` ist jetzt Teil des Repositorys.
+- README (Deutsch und Englisch): Hinweise zu Video-Autoplay (nur stumm), zur ungefilterten Ausgabe des Code-Elements und zum Theme-Styling.
+
 ## [1.5.2] - 2026-12-05
 
 ### Geändert
