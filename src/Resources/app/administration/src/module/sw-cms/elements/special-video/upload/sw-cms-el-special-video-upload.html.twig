@@ -1,0 +1,50 @@
+{% block sw_media_upload_v2_regular_preview_fallback %}
+<div
+    v-else
+    class="sw-media-upload-v2__preview is--fallback"
+>
+    <mt-icon
+        class="sw-media-upload-v2__fallback-icon"
+        name="regular-video"
+    />
+</div>
+{% endblock %}
+
+{% block sw_media_upload_v2_regular_actions_add %}
+<template v-if="!isUrlUpload">
+    {% block sw_media_upload_v2_regular_upload_button %}
+    <mt-button
+        class="sw-media-upload-v2__button upload"
+        :disabled="isLoading || disabled"
+        size="small"
+        variant="secondary"
+        @click="onClickUpload"
+    >
+        {{ buttonFileUploadLabel }}
+    </mt-button>
+    {% endblock %}
+
+    <template v-if="!privateFilesystem">
+        <mt-button
+            variant="primary"
+            :disabled="disabled"
+            class="sw-media-compact-upload-v2__browse-button"
+            @click="mediaModalIsOpen = true"
+        >
+            <mt-icon
+                class="sw-media-compact-upload-v2__browse-icon"
+                name="regular-video"
+            />
+        </mt-button>
+
+        <sw-media-modal-v2
+            v-if="mediaModalIsOpen"
+            :allow-multi-select="false"
+            :file-accept="fileAccept"
+            :initial-folder-id="defaultFolder"
+            @modal-close="closeModal()"
+            @media-modal-selection-change="onModalClosed"
+        />
+    </template>
+</template>
+{% endblock %}

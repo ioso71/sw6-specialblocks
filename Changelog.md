@@ -2,6 +2,16 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
+## [1.5.1] - 2026-12-03
+
+### Behoben
+- Video-Element: Der Dateidialog beim Hochladen bot nur Bilddateien an (Standardfilter `image/*`). Er filtert jetzt auf Videodateien (`video/*`).
+- Video-Element: Der Knopf zur Medienauswahl (Bibliothek) filterte ebenfalls nur auf Bilder und zeigte ein Bild-Icon, ebenso die leere Vorschau links. Beides zeigt jetzt Videos bzw. ein Video-Icon (eigene Upload-Komponente `sw-cms-el-special-video-upload`, erweitert `sw-media-compact-upload-v2`). Die Auswahl aus der Bibliothek wird jetzt auch übernommen; sie war zuvor an ein Ereignis gebunden, das diese Komponente nie auslöste.
+- Video-Element: Das Upload-Feld erlaubt nur noch eine Datei (`allowMultiSelect` war am Upload-Feld aktiv, am Medien-Dialog nicht).
+
+### Geändert
+- Admin: Die Einstellungen des Video-Elements (Autoplay, Steuerung, Stumm, Schleife, Breite, Höhe) nutzen Shopware-Komponenten (`sw-switch-field`, `sw-text-field`) statt nativer Felder mit Inline-Styles und sind übersetzt (Deutsch und Englisch, Snippets existierten bereits).
+
 ## [1.5.0] - 2026-12-02
 
 ### Geändert

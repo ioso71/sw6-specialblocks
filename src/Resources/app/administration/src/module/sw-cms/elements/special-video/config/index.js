@@ -1,3 +1,4 @@
+import '../upload';
 import template from './sw-cms-el-config-special-video.html.twig';
 
 const { Component, Mixin } = Shopware;
@@ -15,7 +16,6 @@ Component.register('sw-cms-el-config-special-video', {
     data() {
         return {
             defaultFolderId: null,
-            showMediaModal: false,
             uploadTag: 'special-video-upload',
             mediaItem: null
         };
@@ -82,7 +82,6 @@ Component.register('sw-cms-el-config-special-video', {
                 this.element.config.media.value = mediaId;
                 this.$emit('element-update', this.element);
             }
-            this.showMediaModal = false;
         },
 
         onMediaUploadFinish({ targetId }) {

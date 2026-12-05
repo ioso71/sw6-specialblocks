@@ -9,86 +9,70 @@
                 @media-upload-finish="onMediaUploadFinish">
             </sw-upload-listener>
 
-            <sw-media-modal-v2
-                v-if="showMediaModal"
-                :initialFolderId="defaultFolderId"
-                :allowMultiSelect="false"
-                @media-modal-selection-change="onMediaSelected"
-                @modal-close="showMediaModal = false">
-            </sw-media-modal-v2>
-
-            <sw-media-compact-upload-v2
+            <sw-cms-el-special-video-upload
                 :source="mediaItem"
                 :label="$tc('specialBlocks.video.config.videoSrc.label')"
                 :helpText="$tc('specialBlocks.video.config.videoSrc.helpText')"
                 :defaultFolder="defaultFolderId"
                 :uploadTag="uploadTag"
+                fileAccept="video/*"
                 variant="regular"
-                allowMultiSelect
-                @media-upload-sidebar-open="showMediaModal = true"
+                :allowMultiSelect="false"
+                @selection-change="onMediaSelected"
                 @media-drop="onMediaDropped"
                 @media-upload-remove-image="onRemoveMediaItem">
-            </sw-media-compact-upload-v2>
+            </sw-cms-el-special-video-upload>
 
-            <!-- Video Settings -->
-            <div class="sw-cms-el-config-special-video__settings" style="margin-bottom: 20px;">
-                <label style="display: block; margin-bottom: 10px;">
-                    <input 
-                        type="checkbox" 
-                        v-model="element.config.autoplay.value"
-                        @change="onElementUpdate(element)">
-                    Automatisch abspielen
-                </label>
+            <!-- Video-Einstellungen -->
+            <sw-switch-field
+                v-model:value="element.config.autoplay.value"
+                :label="$tc('specialBlocks.video.config.autoplay.label')"
+                :helpText="$tc('specialBlocks.video.config.autoplay.helpText')"
+                bordered
+                @update:value="onElementUpdate(element)"
+            />
+            <sw-switch-field
+                v-model:value="element.config.controls.value"
+                :label="$tc('specialBlocks.video.config.controls.label')"
+                :helpText="$tc('specialBlocks.video.config.controls.helpText')"
+                bordered
+                @update:value="onElementUpdate(element)"
+            />
+            <sw-switch-field
+                v-model:value="element.config.muted.value"
+                :label="$tc('specialBlocks.video.config.muted.label')"
+                :helpText="$tc('specialBlocks.video.config.muted.helpText')"
+                bordered
+                @update:value="onElementUpdate(element)"
+            />
+            <sw-switch-field
+                v-model:value="element.config.loop.value"
+                :label="$tc('specialBlocks.video.config.loop.label')"
+                :helpText="$tc('specialBlocks.video.config.loop.helpText')"
+                bordered
+                @update:value="onElementUpdate(element)"
+            />
 
-                <label style="display: block; margin-bottom: 10px;">
-                    <input 
-                        type="checkbox" 
-                        v-model="element.config.controls.value"
-                        @change="onElementUpdate(element)">
-                    Steuerungsleiste anzeigen
-                </label>
-
-                <label style="display: block; margin-bottom: 10px;">
-                    <input 
-                        type="checkbox" 
-                        v-model="element.config.muted.value"
-                        @change="onElementUpdate(element)">
-                    Stumm schalten
-                </label>
-
-                <label style="display: block; margin-bottom: 10px;">
-                    <input 
-                        type="checkbox" 
-                        v-model="element.config.loop.value"
-                        @change="onElementUpdate(element)">
-                    Endlosschleife
-                </label>
-            </div>
-
-            <!-- Dimensions -->
-            <div class="sw-cms-el-config-special-video__dimensions" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                <div class="sw-field">
-                    <label class="sw-field__label">Breite</label>
-                    <input
-                        type="text"
-                        class="sw-field__input"
-                        v-model="element.config.width.value"
-                        placeholder="100%"
-                        @input="onElementUpdate(element)"
-                        style="padding: 8px;">
-                </div>
-
-                <div class="sw-field">
-                    <label class="sw-field__label">Höhe</label>
-                    <input
-                        type="text"
-                        class="sw-field__input"
-                        v-model="element.config.height.value"
-                        placeholder="auto"
-                        @input="onElementUpdate(element)"
-                        style="padding: 8px;">
-                </div>
-            </div>
+            <!-- Abmessungen -->
+            <sw-container
+                columns="1fr 1fr"
+                gap="0 15px"
+            >
+                <sw-text-field
+                    v-model:value="element.config.width.value"
+                    :label="$tc('specialBlocks.video.config.width.label')"
+                    :helpText="$tc('specialBlocks.video.config.width.helpText')"
+                    placeholder="100%"
+                    @update:value="onElementUpdate(element)"
+                />
+                <sw-text-field
+                    v-model:value="element.config.height.value"
+                    :label="$tc('specialBlocks.video.config.height.label')"
+                    :helpText="$tc('specialBlocks.video.config.height.helpText')"
+                    placeholder="auto"
+                    @update:value="onElementUpdate(element)"
+                />
+            </sw-container>
         </div>
     </div>
 {% endblock %}
