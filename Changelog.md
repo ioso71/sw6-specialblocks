@@ -2,6 +2,11 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
+## [Unveröffentlicht]
+
+### Geändert
+- README (Deutsch und Englisch): Installation per Composer (Packagist `wendelken/special-blocks`) freigeschaltet, `bin/console theme:compile` in den Installations- und Update-Schritten ergänzt, Installationsvarianten neu nummeriert.
+
 ## [1.5.3] - 2026-12-05
 
 ### Geändert

@@ -64,21 +64,24 @@ Or via the console: unzip into `custom/plugins/`, then
 ```bash
 bin/console plugin:refresh
 bin/console plugin:install --activate SpecialBlocks
+bin/console theme:compile
 bin/console cache:clear
 ```
 
-<!-- Enable once the package is on Packagist (then renumber to Option 2 / Option 3):
-### Composer
+### Option 2: Composer
+
+The package is available on [Packagist](https://packagist.org/packages/wendelken/special-blocks). Composer installs the source from GitHub, so the administration has to be built afterwards:
 
 ```bash
 composer require wendelken/special-blocks
 bin/console plugin:refresh
 bin/console plugin:install --activate SpecialBlocks
+bin/build-administration.sh
+bin/console theme:compile
 bin/console cache:clear
 ```
--->
 
-### Option 2: Git (for developers)
+### Option 3: Git (for developers)
 
 ```bash
 cd custom/plugins
@@ -122,7 +125,7 @@ bin/console cache:clear
 
 ## Updating and uninstalling
 
-**Update:** install the new ZIP over the old one (or `git pull` for Git installs), then run `bin/console plugin:update SpecialBlocks` and `bin/console cache:clear`. Git installs also need `bin/build-administration.sh`.
+**Update:** install the new ZIP over the old one (or `git pull` for Git installs), then run `bin/console plugin:update SpecialBlocks`, `bin/console theme:compile` and `bin/console cache:clear`. Git and Composer installs also need `bin/build-administration.sh` (for Composer: `composer update wendelken/special-blocks` first).
 
 **Uninstall:** when you uninstall without choosing to keep the data, the plugin removes the "Video" media folder. The video files themselves are not deleted by the plugin and stay in the media library. Your saved layouts keep the element data.
 

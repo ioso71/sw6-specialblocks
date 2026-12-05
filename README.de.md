@@ -64,21 +64,24 @@ Oder per Konsole: ZIP nach `custom/plugins/` entpacken, dann
 ```bash
 bin/console plugin:refresh
 bin/console plugin:install --activate SpecialBlocks
+bin/console theme:compile
 bin/console cache:clear
 ```
 
-<!-- Freischalten, sobald das Paket auf Packagist ist (dann Variante 2 / Variante 3 neu nummerieren):
-### Composer
+### Variante 2: Composer
+
+Das Paket ist auf [Packagist](https://packagist.org/packages/wendelken/special-blocks) verfügbar. Composer installiert den Quellcode von GitHub, die Administration muss danach gebaut werden:
 
 ```bash
 composer require wendelken/special-blocks
 bin/console plugin:refresh
 bin/console plugin:install --activate SpecialBlocks
+bin/build-administration.sh
+bin/console theme:compile
 bin/console cache:clear
 ```
--->
 
-### Variante 2: Git (für Entwickler)
+### Variante 3: Git (für Entwickler)
 
 ```bash
 cd custom/plugins
@@ -122,7 +125,7 @@ bin/console cache:clear
 
 ## Update und Deinstallation
 
-**Update:** Neue ZIP über die alte installieren (bei Git-Installation `git pull`), dann `bin/console plugin:update SpecialBlocks` und `bin/console cache:clear`. Bei Git-Installation zusätzlich `bin/build-administration.sh`.
+**Update:** Neue ZIP über die alte installieren (bei Git-Installation `git pull`), dann `bin/console plugin:update SpecialBlocks`, `bin/console theme:compile` und `bin/console cache:clear`. Bei Git- und Composer-Installation zusätzlich `bin/build-administration.sh` (bei Composer vorher `composer update wendelken/special-blocks`).
 
 **Deinstallation:** Wird ohne die Option „Daten behalten“ deinstalliert, entfernt das Plugin den Medienordner „Video“. Die Videodateien selbst löscht das Plugin nicht, sie bleiben in der Medienverwaltung. Gespeicherte Erlebniswelten behalten die Elementdaten.
 
