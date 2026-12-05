@@ -122,6 +122,10 @@ Bugs und Feature-Wünsche bitte als [GitHub Issue](https://github.com/ioso71/sw6
 
 Alle Änderungen stehen im [Changelog](Changelog.md).
 
+## Entwicklung
+
+Dieses Plugin wurde mit Unterstützung von Claude Code (Anthropic) entwickelt. Der Code wird vom Autor geprüft und auf einem Shopware-6.7-Testsystem getestet.
+
 ## Lizenz
 
 [MIT](LICENSE): frei nutzbar, veränderbar und weitergebbar unter Beibehaltung des Copyright-Hinweises.

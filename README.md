@@ -122,6 +122,10 @@ Please report bugs and feature requests as a [GitHub issue](https://github.com/i
 
 See the [changelog](Changelog.md) for all changes.
 
+## Development
+
+This plugin was developed with the assistance of Claude Code (Anthropic). The code is reviewed and tested by the author on a Shopware 6.7 test system.
+
 ## License
 
 [MIT](LICENSE): free to use, modify and distribute, provided the copyright notice is kept.
